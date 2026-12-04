@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "VaultKey 2FA — Smart Authenticator & Auto-Fill",
+  "short_name": "VaultKey 2FA",
+  "version": "1.0.0",
+  "description": "2FA Authenticator thông minh: quét QR trên màn hình, nhập/xuất ảnh QR & khoá ký tự, tự nhận diện tài khoản và tự động điền mã 2FA.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VaultKey 2FA Authenticator",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "options_page": "vault.html",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "scan-qr": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "Quét mã QR 2FA trên màn hình"
+    },
+    "autofill-now": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Tự điền mã 2FA vào trang hiện tại"
+    }
+  }
+}
